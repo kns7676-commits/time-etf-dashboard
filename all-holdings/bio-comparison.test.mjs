@@ -21,7 +21,7 @@ test('FunETF rejects changed headers, missing columns, invalid weights and incom
 });
 test('scheduled delivery verifies comparison before build and deploy, then sends the published link',()=>{
  const workflow=readFileSync(new URL('../.github/workflows/dashboard.yml',import.meta.url),'utf8');
- const steps=['node refresh-bio-comparison.mjs','node build-all-holdings.mjs','actions/deploy-pages@v4','node notify.mjs'].map(s=>workflow.indexOf(s));
+ const steps=['node collect-comparisons.mjs','node verify-comparisons.mjs','node build-all-holdings.mjs','actions/deploy-pages@v4','node notify.mjs'].map(s=>workflow.indexOf(s));
  assert.ok(steps.every((v,i)=>v>=0&&(!i||v>steps[i-1])));
  assert.ok(workflow.includes('git add state/cumulative.json state/bio-comparison.json'));
  assert.ok(!workflow.includes('continue-on-error: true'));

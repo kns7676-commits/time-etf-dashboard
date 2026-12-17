@@ -48,7 +48,7 @@ test('US tab reuses the BIO design, stock controls and return links with five-pr
 });
 test('daily workflow checks both comparisons and saves separate histories before publishing or sending',()=>{
  const w=readFileSync(new URL('../.github/workflows/dashboard.yml',import.meta.url),'utf8');
- const steps=['run: node refresh-bio-comparison.mjs\n','run: node refresh-bio-comparison.mjs us','run: node build-all-holdings.mjs','actions/deploy-pages@v4','run: node notify.mjs'].map(s=>w.replaceAll('\r\n','\n').indexOf(s));
+ const steps=['run: node collect-comparisons.mjs','run: node verify-comparisons.mjs','run: node build-all-holdings.mjs','actions/deploy-pages@v4','run: node notify.mjs'].map(s=>w.replaceAll('\r\n','\n').indexOf(s));
  assert.ok(steps.every((v,i)=>v>=0&&(!i||v>steps[i-1])));
  assert.ok(w.includes('state/us-comparison.json state/us-comparison-history.json'));
  assert.ok(!w.includes('continue-on-error: true'));
