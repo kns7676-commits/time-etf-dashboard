@@ -14,9 +14,13 @@ import {request} from './request.mjs';
 import {updatePeriodHoldings} from './all-holdings/period-holdings.mjs';
 import {recoveryCoverage,recoveryPage} from './all-holdings/recovery-report.mjs';
 import {recoveredHistoryView} from './recovered-history.mjs';
+import {readCollectionStatus,excludeFailedHoldings} from './collection-exclusions.mjs';
 let recoveryArchive=[];try{recoveryArchive=JSON.parse(await readFile('state/recovered-holdings.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
 const history=recoveredHistoryView(JSON.parse(await readFile('state/cumulative.json','utf8')),recoveryArchive);
 const comparisons={};
+const collectionStatus=await readCollectionStatus('collection-status.json');
+const officialStatus=await readCollectionStatus('official-collection-status.json');
+const overseasStatus=await readCollectionStatus('overseas-collection-status.json');
 const partial=process.env.ALLOW_PARTIAL_DATA==='1',version=new Date().toISOString(),notices=[];
 let recoveryLink='';
 try{
@@ -30,14 +34,14 @@ try{
 for(const universe of COMPARISON_THEMES){
  let snapshot,list=[];
  try{snapshot=JSON.parse(await readFile('state/'+universe+'-comparison.json','utf8'));}catch(e){if(!partial)throw e;}
- const result=publicationState(snapshot,{partial});
+ const result=publicationState(snapshot,{partial,failed:collectionStatus.comparisons?.[universe]?.ok===false});
  try{list=JSON.parse(await readFile('state/'+universe+'-comparison-history.json','utf8'));}catch(e){if(!partial)throw e;}
  comparisons[universe]={...result,history:list};
  if(result.notice)notices.push(comparisonConfig(universe).label+': '+result.notice);
 }
 try{
  const status=JSON.parse(await readFile('state/collection-status.json','utf8'));
- for(const [universe,s] of Object.entries(status.comparisons||{}))if(!s.ok)notices.push(comparisonConfig(universe).label+': 이번 자동 수집 실패 · 표에 표시한 마지막 검증 자료 사용');
+ for(const [universe,s] of Object.entries(status.comparisons||{}))if(!s.ok)notices.push(comparisonConfig(universe).label+': 이번 자동 수집 실패 · 비교표 제외');
 }catch(e){if(e.code!=='ENOENT')console.warn('::warning::Comparison collection status: '+e.message);}
 let data;try{data=await fetchSox();}catch(e){if(!partial)throw e;notices.push('SOX 지수 미수집');console.warn('::warning::'+e.message);}
 const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),latestProducts=new Map();
@@ -54,7 +58,7 @@ try{
   if(!last||Date.parse(today)-Date.parse(last)>limit*86400000)notices.push(id+': 최신 해외 보유자료 없음 · 마지막 기준일 '+(last||'없음'));
  }
  const status=JSON.parse(await readFile('state/overseas-collection-status.json','utf8'));
- for(const s of status.summary||[])if(s.failed)notices.push(s.id+': 이번 수집 실패 · 기존 기록만 제공');
+ for(const s of status.summary||[])if(s.failed)notices.push(s.id+': 이번 수집 실패 · 해당 ETF 제외');
 }catch(e){if(e.code!=='ENOENT')console.warn('::warning::Overseas status: '+e.message);}
 // Stock prices for every ETF chart: all AI products plus each comparison product with full-holdings history.
 // A price line needs at least two holdings source dates; newer products join automatically as history grows.
@@ -81,19 +85,18 @@ try{let cache={};try{cache=JSON.parse(await readFile('state/period-holdings.json
  periods=await updatePeriodHoldings(request,cache,{universes:available,latest:Object.fromEntries(available.map(u=>[u,comparisons[u].snapshot.date]))});
  await writeFile('state/period-holdings.json',JSON.stringify(periods)+'\n');
 }catch(e){console.warn('::warning::Period holdings skipped: '+e.message);}
-const scoped=themeHistory(history,'ai');
-if(!scoped.length)throw Error('No holdings for theme: ai');
-const aiPage=groupedWeightReport(scoped,{prices}).html;
+const displayHistory=excludeFailedHoldings(history,officialStatus.failures),scoped=themeHistory(displayHistory,'ai');
+const aiPage=scoped.length?groupedWeightReport(scoped,{prices}).html:unavailableComparison('AI','정상 갱신된 AI 항목이 없습니다. 다른 탭을 확인해 주세요.');
 for(const theme of ['all','ai',...COMPARISON_THEMES]){
  const isComparison=COMPARISON_THEMES.includes(theme),snapshot=comparisons[isComparison?theme:'bio'].snapshot;
- let html=isComparison?(snapshot?bioThemePage(snapshot,comparisons[theme].history,{holdingsHistory:history,prices,returns:returns[theme]??null,periods}):unavailableComparison(comparisonConfig(theme).label,comparisons[theme].notice)):aiPage;
+ let html=isComparison?(snapshot?bioThemePage(snapshot,comparisons[theme].history,{holdingsHistory:displayHistory,prices,returns:returns[theme]??null,periods}):unavailableComparison(comparisonConfig(theme).label,comparisons[theme].notice)):aiPage;
  if(!isComparison&&data)html=insertSox(html,data);
- html=addThemeTabs(html,theme,isComparison?{}:scoped.at(-1).products,version);
+ html=addThemeTabs(html,theme,isComparison?{}:scoped.at(-1)?.products||{},version);
  html=html.replace('<main>','<main>'+dataBanner(notices)+recoveryLink);
  const path='output/site/all-holdings'+(theme==='all'?'':'/'+theme);
  await mkdir(path,{recursive:true});
  await writeFile(path+'/index.html',html);
- console.log(isComparison?'Theme '+theme+': '+(snapshot?'FunETF comparison through '+snapshot.date:'comparison unavailable'):'Theme '+theme+': '+Object.keys(scoped.at(-1).products).length+' ETFs through '+scoped.at(-1).sentDate);
+ console.log(isComparison?'Theme '+theme+': '+(snapshot?'FunETF comparison through '+snapshot.date:'comparison unavailable'):'Theme '+theme+': '+Object.keys(scoped.at(-1)?.products||{}).length+' ETFs');
 }
 // 종목별 ETF 추이 (overseas ETF holdings + domestic weights). Any failure only degrades this tab to a notice page.
 {
@@ -102,7 +105,8 @@ for(const theme of ['all','ai',...COMPARISON_THEMES]){
  try{
   let overseas=null;try{overseas=JSON.parse(await readFile('state/overseas-holdings.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
   let observations=null;try{observations=JSON.parse(await readFile('state/overseas-observations.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
-  const model=overseas&&buildStockModel(overseas,history,{observations}),stockPrices={};
+  if(overseas)for(const s of overseasStatus.summary||[])if(s.failed)delete overseas.etfs[s.id];
+  const model=overseas&&buildStockModel(overseas,displayHistory,{observations}),stockPrices={};
   if(model){
    for(const list of Object.values(prices))for(const [code,v] of Object.entries(list)){const k=securityKey(code);if(k&&v?.points&&model.stocks[k]&&!stockPrices[k])stockPrices[k]=v;}
    const keys=priceCandidates(model).filter(k=>!stockPrices[k]&&priceCode(k));let next=0;
