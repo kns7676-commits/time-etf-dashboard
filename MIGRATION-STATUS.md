@@ -46,3 +46,11 @@
 2026-11-14 난독화 바이오 단독 페이지: 커밋 455bd73, 실행 https://github.com/kns7676-commits/time-etf-dashboard/actions/runs/43585548911 성공(refresh=false; Build protected standalone bio page, 게시, Telegram 링크 전송 단계 성공). https://kns7676-commits.github.io/time-etf-dashboard/bio-share/ HTTP 200, 2.77MB, 소스에 원문 없음, 브라우저에서 비교표·기간별 TOP10·수익률 기간 선택 확인, 테마 탭 없음. 매일 06:00 실행에서 함께 갱신. 난독화이며 암호화가 아님.
 
 2026-11-14 시스템 글꼴 전환: 커밋 5e3e630, 실행 https://github.com/kns7676-commits/time-etf-dashboard/actions/runs/43603993554 성공(refresh=false; 테스트 122개, 빌드, 난독화 바이오 페이지, 게시, Telegram 링크 전송 단계 성공). 내장 Pretendard 글꼴과 라이선스 파일 삭제. 공개 bio/us HTTP 200, woff2 없음, Malgun Gothic 글꼴 스택 포함. bio-share 0.15MB(이전 2.77MB). Pretendard-LICENSE.txt 공개 경로 404. 휴대폰 수신은 사용자 확인 필요.
+
+2026-12-17 텔레그램 미전송 복구: 마지막 정상 예약 실행은 2026-11-23의 45092544577. 이후 23회 연속 예약 실패. 최초 실패 45329761285와 최신 실패 49951670514는 FunETF BIO 비교 페이지 HTTP 403에서 중단되어 배포와 Telegram 단계가 생략됨. 수동 50056682232도 동일 오류. 기존 Windows 키링 GitHub 인증은 정상이며 Telegram 자격 증명 변경은 불필요했음.
+
+사용자의 추가 지시에 따라 일부 운용사/ETF 누락 시 전체 발송 중단 정책을 폐기하고 출처별 수집·부분 게시로 전환함(커밋 7536411, 이전 복구 기반 8e5bddf). 실패한 비교자료는 기존 자료의 실제 기준일/확인 시각을 유지한 채 이전 자료임을 표시하고, 자료가 없으면 해당 탭에 안내만 표시. TIME 개별 상품, 삼성 Active, SOX, 수익률, 해외 자료의 실패를 독립 처리. 실제 테스트·빌드·배포 실패는 여전히 실패 처리하고 장애 알림을 보냄. 예약 발송기는 기존 dashboard.yml 하나만 유지.
+
+미전송 기간의 자료 기준일 2026-11-23~12-16(18평일), 국내 15개 ETF의 실제 날짜별 자료 262건을 추가 복구함. 기존 8건과 합쳐 270개 ETF·일 전부 확보, 이 기간 국내 누락 0건. KoAct 7개는 공식 날짜별 API, 나머지는 검증된 FunETF 날짜별 PDF에서 수집. 기존 cumulative 관측 전부 보존 검증. recovered-holdings.json에 복구 원본을 별도 보존하고 실제 자료일로 그래프에 연결, 과거 TOP10 관측은 조작하지 않음. 해외 14개 최신 수집 성공, Global X AIQ/BOTZ 날짜별 파일 보완(총 46개 신규/수정 스냅샷). 날짜별 원본이 없는 해외 ETF의 과거 공백은 복원하지 않고 복구 내역에 명시.
+
+최종 실행 https://github.com/kns7676-commits/time-etf-dashboard/actions/runs/50060122550 성공(refresh=true, 정상 예약과 동일한 수집 경로). 테스트 150개, 부분 수집, 빌드, GitHub Pages 배포 및 Send published dashboard link 단계 성공. Telegram API 성공 확인이며 사용자 단말 수신 여부는 별도. 메시지에 복구 기간·262건·누락 현황 및 복구 내역 링크 포함. 공개 recovery-summary.json에서 recovered=262, missing=0 확인; data-status.json은 16개 수집 안내. recovery/, all-holdings/bio/, bio-share/ HTTP 200, 실제 누락 안내와 기준일 및 보호 로더 확인. 별도 Netlify는 HTTP 401로 이전 페이지 유지(선택적 공유 서비스); GitHub Pages 및 Telegram에는 영향 없음. Netlify 인증 갱신이 별도로 필요하므로 전체 외부 서비스가 복구됐다고 주장하지 않음. 재사용 절차와 부분 게시 정책은 AGENTS.md 최종 항목에 기록.
