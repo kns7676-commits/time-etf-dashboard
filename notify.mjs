@@ -4,9 +4,14 @@ export async function sendDashboardLink({token, chatId, url, fetcher=fetch}) {
   if (!token || !chatId) throw new Error('TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required');
   const parsed = new URL(url);
   if (parsed.protocol !== 'https:') throw new Error('Dashboard URL must use HTTPS');
+  return sendTelegramMessage({token,chatId,text:parsed.href,fetcher});
+}
+
+export async function sendTelegramMessage({token,chatId,text,fetcher=fetch}) {
+  if (!token || !chatId) throw new Error('TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required');
   const response = await fetcher(`https://api.telegram.org/bot${token}/sendMessage`, {
     method:'POST', headers:{'content-type':'application/json'}, signal:AbortSignal.timeout(30000),
-    body:JSON.stringify({chat_id:chatId, text:parsed.href, link_preview_options:{is_disabled:true}})
+    body:JSON.stringify({chat_id:chatId, text, link_preview_options:{is_disabled:true}})
   });
   const data = await response.json();
   if (!response.ok || !data.ok) {

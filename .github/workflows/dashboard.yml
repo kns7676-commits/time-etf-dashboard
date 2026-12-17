@@ -12,6 +12,10 @@ on:
         description: Fill past KoAct holdings into history (stops on rate limit; re-run to continue)
         type: boolean
         default: false
+      use_verified_comparisons:
+        description: Use locally collected comparisons (must pass current-day publication checks)
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -39,13 +43,23 @@ jobs:
         if: inputs.backfill_koact
         run: node --use-system-ca backfill-koact.mjs
       - name: Verify latest FunETF bio comparison before publication
+        id: bio
+        if: github.event_name != 'workflow_dispatch' || !inputs.use_verified_comparisons
         run: node refresh-bio-comparison.mjs
       - name: Verify latest US ETF comparison before publication
+        id: us
+        if: github.event_name != 'workflow_dispatch' || !inputs.use_verified_comparisons
         run: node refresh-bio-comparison.mjs us
       - name: Verify latest KOSPI ETF comparison before publication
+        id: kospi
+        if: github.event_name != 'workflow_dispatch' || !inputs.use_verified_comparisons
         run: node refresh-bio-comparison.mjs kospi
       - name: Verify latest KOSDAQ ETF comparison before publication
+        id: kosdaq
+        if: github.event_name != 'workflow_dispatch' || !inputs.use_verified_comparisons
         run: node refresh-bio-comparison.mjs kosdaq
+      - name: Validate all comparison snapshots before publication
+        run: node verify-comparisons.mjs
       - name: Collect overseas ETF holdings for the stock trends tab
         # Secondary data: failures only warn and never block the domestic dashboard or Telegram delivery.
         run: node refresh-overseas.mjs || echo '::warning::Overseas ETF collection failed; the stock trends tab keeps earlier data.'
@@ -96,3 +110,11 @@ jobs:
           DASHBOARD_URL: ${{ steps.deployment.outputs.page_url }}all-holdings/?v=${{ github.run_id }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Notify Telegram of workflow failure
+        if: failure()
+        run: node notify-failure.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DEPLOYMENT_OUTCOME: ${{ steps.deployment.outcome }}
+          FAILED_STAGE: ${{ steps.bio.outcome == 'failure' && 'FunETF 바이오 비교 수집' || steps.us.outcome == 'failure' && 'FunETF 미국대표 비교 수집' || steps.kospi.outcome == 'failure' && 'FunETF KOSPI 비교 수집' || steps.kosdaq.outcome == 'failure' && 'FunETF KOSDAQ 비교 수집' || '테스트·수집·빌드·게시·전송 (실행 로그 확인)' }}

@@ -3578,5 +3578,363 @@
         "top10Total": 62.2
       }
     ]
+  },
+  {
+    "universe": "us",
+    "date": "2026-12-16",
+    "checkedAt": "2026-12-17T12:50:48.243Z",
+    "source": "https://www.funetf.co.kr/product/comparison/etf?itemIds=KR7426030003,KR7456600006,KR70174B0001,KR70186L0005,KR70015B0004",
+    "products": [
+      {
+        "ticker": "426030",
+        "isin": "KR7426030003",
+        "name": "TIME 미국나스닥100액티브",
+        "historyId": "2",
+        "count": 45,
+        "rows": [
+          {
+            "name": "알파벳 A/Alphabet Inc",
+            "code": "GOOGL",
+            "displayCode": "GOOGL",
+            "weight": 5.9
+          },
+          {
+            "name": "마이크로소프트/MICROSOFT CORP",
+            "code": "MSFT",
+            "displayCode": "MSFT",
+            "weight": 5.7
+          },
+          {
+            "name": "애플/Apple Inc",
+            "code": "AAPL",
+            "displayCode": "AAPL",
+            "weight": 5.2
+          },
+          {
+            "name": "Bloom Energy Corp",
+            "code": "BE",
+            "displayCode": "BE",
+            "weight": 5.1
+          },
+          {
+            "name": "메타/페이스북/Meta Platforms Inc-CL A",
+            "code": "META",
+            "displayCode": "META",
+            "weight": 4.9
+          },
+          {
+            "name": "Intl Business Machines Corp",
+            "code": "IBM",
+            "displayCode": "IBM",
+            "weight": 4.4
+          },
+          {
+            "name": "아마존/Amazon.com Inc",
+            "code": "AMZN",
+            "displayCode": "AMZN",
+            "weight": 4.4
+          },
+          {
+            "name": "앤트로픽/Anthropic",
+            "code": "ANT",
+            "displayCode": "ANT",
+            "weight": 3.9
+          },
+          {
+            "name": "Palo Alto Networks Inc",
+            "code": "PANW",
+            "displayCode": "PANW",
+            "weight": 3.7
+          },
+          {
+            "name": "브로드컴/BROADCOM LTD",
+            "code": "AVGO",
+            "displayCode": "AVGO",
+            "weight": 3.5
+          }
+        ],
+        "top10Total": 46.7
+      },
+      {
+        "ticker": "456600",
+        "isin": "KR7456600006",
+        "name": "TIME 글로벌AI인공지능액티브",
+        "historyId": "6",
+        "count": 54,
+        "rows": [
+          {
+            "name": "Intl Business Machines Corp",
+            "code": "IBM",
+            "displayCode": "IBM",
+            "weight": 7.1
+          },
+          {
+            "name": "메타/페이스북/Meta Platforms Inc-CL A",
+            "code": "META",
+            "displayCode": "META",
+            "weight": 4.4
+          },
+          {
+            "name": "Nasdaq100 Emini 2027 03",
+            "code": "NAME:Nasdaq100 Emini 2027 03",
+            "displayCode": "코드 미제공",
+            "weight": 4.2
+          },
+          {
+            "name": "아마존/Amazon.com Inc",
+            "code": "AMZN",
+            "displayCode": "AMZN",
+            "weight": 3.5
+          },
+          {
+            "name": "Palo Alto Networks Inc",
+            "code": "PANW",
+            "displayCode": "PANW",
+            "weight": 3.4
+          },
+          {
+            "name": "앤트로픽/Anthropic",
+            "code": "ANT",
+            "displayCode": "ANT",
+            "weight": 3.3
+          },
+          {
+            "name": "TIME 차이나AI테크액티브",
+            "code": "0043Y0",
+            "displayCode": "0043Y0",
+            "weight": 3.1
+          },
+          {
+            "name": "Advanced Micro Devices Inc",
+            "code": "AMD",
+            "displayCode": "AMD",
+            "weight": 3.1
+          },
+          {
+            "name": "알파벳 C/Alphabet Inc C",
+            "code": "GOOG",
+            "displayCode": "GOOG",
+            "weight": 3
+          },
+          {
+            "name": "Crowdstrike Holdings Inc",
+            "code": "CRWD",
+            "displayCode": "CRWD",
+            "weight": 2.9
+          }
+        ],
+        "top10Total": 38
+      },
+      {
+        "ticker": "0174B0",
+        "isin": "KR70174B0001",
+        "name": "KoAct 글로벌AI메모리반도체액티브",
+        "historyId": "0174B0",
+        "count": 33,
+        "rows": [
+          {
+            "name": "마이크론/Micron Technology Inc",
+            "code": "MU",
+            "displayCode": "MU",
+            "weight": 16.8
+          },
+          {
+            "name": "삼성전자",
+            "code": "005930",
+            "displayCode": "005930",
+            "weight": 11.1
+          },
+          {
+            "name": "SK하이닉스",
+            "code": "000660",
+            "displayCode": "000660",
+            "weight": 10.4
+          },
+          {
+            "name": "Advantest Corp",
+            "code": "6857",
+            "displayCode": "6857",
+            "weight": 4.5
+          },
+          {
+            "name": "삼성전기",
+            "code": "009150",
+            "displayCode": "009150",
+            "weight": 4.4
+          },
+          {
+            "name": "Tokyo Electron Ltd",
+            "code": "8035",
+            "displayCode": "8035",
+            "weight": 4.1
+          },
+          {
+            "name": "APPLIED MATERIALS INC",
+            "code": "AMAT",
+            "displayCode": "AMAT",
+            "weight": 3.9
+          },
+          {
+            "name": "LAM RESEARCH CORP",
+            "code": "LRCX",
+            "displayCode": "LRCX",
+            "weight": 3.7
+          },
+          {
+            "name": "삼성전자우",
+            "code": "005935",
+            "displayCode": "005935",
+            "weight": 3.4
+          },
+          {
+            "name": "피에스케이홀딩스",
+            "code": "031980",
+            "displayCode": "031980",
+            "weight": 3.3
+          }
+        ],
+        "top10Total": 65.6
+      },
+      {
+        "ticker": "0186L0",
+        "isin": "KR70186L0005",
+        "name": "KoAct 미국로봇피지컬AI액티브",
+        "historyId": "0186L0",
+        "count": 47,
+        "rows": [
+          {
+            "name": "테슬라/Tesla Inc",
+            "code": "TSLA",
+            "displayCode": "TSLA",
+            "weight": 8.6
+          },
+          {
+            "name": "아마존/Amazon.com Inc",
+            "code": "AMZN",
+            "displayCode": "AMZN",
+            "weight": 8
+          },
+          {
+            "name": "알파벳 A/Alphabet Inc",
+            "code": "GOOGL",
+            "displayCode": "GOOGL",
+            "weight": 6.5
+          },
+          {
+            "name": "Advanced Micro Devices Inc",
+            "code": "AMD",
+            "displayCode": "AMD",
+            "weight": 6.4
+          },
+          {
+            "name": "브로드컴/BROADCOM LTD",
+            "code": "AVGO",
+            "displayCode": "AVGO",
+            "weight": 4.9
+          },
+          {
+            "name": "마이크론/Micron Technology Inc",
+            "code": "MU",
+            "displayCode": "MU",
+            "weight": 4.3
+          },
+          {
+            "name": "마이크로소프트/MICROSOFT CORP",
+            "code": "MSFT",
+            "displayCode": "MSFT",
+            "weight": 4.3
+          },
+          {
+            "name": "Cloudflare Inc.",
+            "code": "NET",
+            "displayCode": "NET",
+            "weight": 4
+          },
+          {
+            "name": "인텔/INTEL ORD",
+            "code": "INTC",
+            "displayCode": "INTC",
+            "weight": 3.9
+          },
+          {
+            "name": "Intuitive Surgical Inc",
+            "code": "ISRG",
+            "displayCode": "ISRG",
+            "weight": 3.7
+          }
+        ],
+        "top10Total": 54.6
+      },
+      {
+        "ticker": "0015B0",
+        "isin": "KR70015B0004",
+        "name": "KoAct 미국나스닥성장기업액티브",
+        "historyId": "0015B0",
+        "count": 47,
+        "rows": [
+          {
+            "name": "Bloom Energy Corp",
+            "code": "BE",
+            "displayCode": "BE",
+            "weight": 7.5
+          },
+          {
+            "name": "아마존/Amazon.com Inc",
+            "code": "AMZN",
+            "displayCode": "AMZN",
+            "weight": 7.2
+          },
+          {
+            "name": "알파벳 A/Alphabet Inc",
+            "code": "GOOGL",
+            "displayCode": "GOOGL",
+            "weight": 5.7
+          },
+          {
+            "name": "메타/페이스북/Meta Platforms Inc-CL A",
+            "code": "META",
+            "displayCode": "META",
+            "weight": 5
+          },
+          {
+            "name": "팔란티어/Palantir Technologies Inc -A",
+            "code": "PLTR",
+            "displayCode": "PLTR",
+            "weight": 4.4
+          },
+          {
+            "name": "앤트로픽/Anthropic",
+            "code": "ANT",
+            "displayCode": "ANT",
+            "weight": 3.9
+          },
+          {
+            "name": "마이크로소프트/MICROSOFT CORP",
+            "code": "MSFT",
+            "displayCode": "MSFT",
+            "weight": 3.8
+          },
+          {
+            "name": "마이크론/Micron Technology Inc",
+            "code": "MU",
+            "displayCode": "MU",
+            "weight": 3.8
+          },
+          {
+            "name": "Advanced Micro Devices Inc",
+            "code": "AMD",
+            "displayCode": "AMD",
+            "weight": 3.6
+          },
+          {
+            "name": "Cloudflare Inc.",
+            "code": "NET",
+            "displayCode": "NET",
+            "weight": 3.5
+          }
+        ],
+        "top10Total": 48.4
+      }
+    ]
   }
 ]

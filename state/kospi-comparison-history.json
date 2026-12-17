@@ -2878,5 +2878,293 @@
         "top10Total": 65.5
       }
     ]
+  },
+  {
+    "universe": "kospi",
+    "date": "2026-12-16",
+    "checkedAt": "2026-12-17T12:50:48.631Z",
+    "source": "https://www.funetf.co.kr/product/comparison/etf?itemIds=KR7385720008,KR70193G0003,KR7495060006,KR7495230005",
+    "products": [
+      {
+        "ticker": "385720",
+        "isin": "KR7385720008",
+        "name": "TIME 코스피액티브",
+        "historyId": "11",
+        "count": 53,
+        "rows": [
+          {
+            "name": "삼성전자",
+            "code": "005930",
+            "displayCode": "005930",
+            "weight": 25.2
+          },
+          {
+            "name": "SK하이닉스",
+            "code": "000660",
+            "displayCode": "000660",
+            "weight": 21.4
+          },
+          {
+            "name": "삼성SDI",
+            "code": "006400",
+            "displayCode": "006400",
+            "weight": 2.4
+          },
+          {
+            "name": "KB금융",
+            "code": "105560",
+            "displayCode": "105560",
+            "weight": 2.3
+          },
+          {
+            "name": "LG에너지솔루션",
+            "code": "373220",
+            "displayCode": "373220",
+            "weight": 2.2
+          },
+          {
+            "name": "셀트리온",
+            "code": "068270",
+            "displayCode": "068270",
+            "weight": 2.1
+          },
+          {
+            "name": "삼성에스디에스",
+            "code": "018260",
+            "displayCode": "018260",
+            "weight": 2
+          },
+          {
+            "name": "메리츠금융지주",
+            "code": "138040",
+            "displayCode": "138040",
+            "weight": 1.8
+          },
+          {
+            "name": "삼성전기",
+            "code": "009150",
+            "displayCode": "009150",
+            "weight": 1.7
+          },
+          {
+            "name": "삼성바이오로직스",
+            "code": "207940",
+            "displayCode": "207940",
+            "weight": 1.7
+          }
+        ],
+        "top10Total": 62.8
+      },
+      {
+        "ticker": "0193G0",
+        "isin": "KR70193G0003",
+        "name": "KoAct 코스피액티브",
+        "historyId": "0193G0",
+        "count": 52,
+        "rows": [
+          {
+            "name": "삼성전자",
+            "code": "005930",
+            "displayCode": "005930",
+            "weight": 27
+          },
+          {
+            "name": "SK하이닉스",
+            "code": "000660",
+            "displayCode": "000660",
+            "weight": 21.4
+          },
+          {
+            "name": "KB금융",
+            "code": "105560",
+            "displayCode": "105560",
+            "weight": 3.6
+          },
+          {
+            "name": "SK스퀘어",
+            "code": "402340",
+            "displayCode": "402340",
+            "weight": 3.3
+          },
+          {
+            "name": "삼성전기",
+            "code": "009150",
+            "displayCode": "009150",
+            "weight": 2.9
+          },
+          {
+            "name": "LG에너지솔루션",
+            "code": "373220",
+            "displayCode": "373220",
+            "weight": 2.8
+          },
+          {
+            "name": "삼성SDI",
+            "code": "006400",
+            "displayCode": "006400",
+            "weight": 1.8
+          },
+          {
+            "name": "SK",
+            "code": "034730",
+            "displayCode": "034730",
+            "weight": 1.5
+          },
+          {
+            "name": "효성중공업",
+            "code": "298040",
+            "displayCode": "298040",
+            "weight": 1.4
+          },
+          {
+            "name": "삼성바이오로직스",
+            "code": "207940",
+            "displayCode": "207940",
+            "weight": 1.4
+          }
+        ],
+        "top10Total": 67.1
+      },
+      {
+        "ticker": "495060",
+        "isin": "KR7495060006",
+        "name": "TIME 코리아밸류업액티브",
+        "historyId": "15",
+        "count": 60,
+        "rows": [
+          {
+            "name": "SK하이닉스",
+            "code": "000660",
+            "displayCode": "000660",
+            "weight": 20.1
+          },
+          {
+            "name": "삼성전자",
+            "code": "005930",
+            "displayCode": "005930",
+            "weight": 16.3
+          },
+          {
+            "name": "KB금융",
+            "code": "105560",
+            "displayCode": "105560",
+            "weight": 5.2
+          },
+          {
+            "name": "SK스퀘어",
+            "code": "402340",
+            "displayCode": "402340",
+            "weight": 4.5
+          },
+          {
+            "name": "신한지주",
+            "code": "055550",
+            "displayCode": "055550",
+            "weight": 3.8
+          },
+          {
+            "name": "현대차",
+            "code": "005380",
+            "displayCode": "005380",
+            "weight": 3.7
+          },
+          {
+            "name": "하나금융지주",
+            "code": "086790",
+            "displayCode": "086790",
+            "weight": 3.1
+          },
+          {
+            "name": "현대모비스",
+            "code": "012330",
+            "displayCode": "012330",
+            "weight": 2.8
+          },
+          {
+            "name": "한화에어로스페이스",
+            "code": "012450",
+            "displayCode": "012450",
+            "weight": 2.6
+          },
+          {
+            "name": "우리금융지주",
+            "code": "316140",
+            "displayCode": "316140",
+            "weight": 2.1
+          }
+        ],
+        "top10Total": 64.2
+      },
+      {
+        "ticker": "495230",
+        "isin": "KR7495230005",
+        "name": "KoAct 코리아밸류업액티브",
+        "historyId": "495230",
+        "count": 65,
+        "rows": [
+          {
+            "name": "SK하이닉스",
+            "code": "000660",
+            "displayCode": "000660",
+            "weight": 21.4
+          },
+          {
+            "name": "삼성전자",
+            "code": "005930",
+            "displayCode": "005930",
+            "weight": 17.9
+          },
+          {
+            "name": "KB금융",
+            "code": "105560",
+            "displayCode": "105560",
+            "weight": 4
+          },
+          {
+            "name": "SK스퀘어",
+            "code": "402340",
+            "displayCode": "402340",
+            "weight": 3.7
+          },
+          {
+            "name": "현대차",
+            "code": "005380",
+            "displayCode": "005380",
+            "weight": 3.6
+          },
+          {
+            "name": "신한지주",
+            "code": "055550",
+            "displayCode": "055550",
+            "weight": 3.1
+          },
+          {
+            "name": "현대모비스",
+            "code": "012330",
+            "displayCode": "012330",
+            "weight": 2.8
+          },
+          {
+            "name": "기아",
+            "code": "000270",
+            "displayCode": "000270",
+            "weight": 2.6
+          },
+          {
+            "name": "하나금융지주",
+            "code": "086790",
+            "displayCode": "086790",
+            "weight": 2.4
+          },
+          {
+            "name": "한화에어로스페이스",
+            "code": "012450",
+            "displayCode": "012450",
+            "weight": 1.9
+          }
+        ],
+        "top10Total": 63.4
+      }
+    ]
   }
 ]
