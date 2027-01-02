@@ -49,7 +49,7 @@ export const KOACT_PRODUCTS = [
   {code:'0163Y0', id:'2ETFU6', name:'KoAct 코스닥액티브', theme:'koact'},
   {code:'462900', id:'2ETFJ9', name:'KoAct 바이오헬스케어액티브', theme:'bio'}
 ].map(p=>({...p,ticker:p.code,provider:'KoAct',source:'https://www.samsungactive.co.kr/etf/view.do?id='+p.id}));
-const rateLimited=e=>/HTTP (429|5\d\d)/.test(e?.message||'');
+const rateLimited=e=>/HTTP (403|429|5\d\d)/.test(e?.message||'');
 // Holdings on `date`, or the latest business day up to `walkBack` days before it. Rate limits and server errors stop immediately.
 async function samsungSnapshot(request,base,date,walkBack){
  let last;
@@ -66,7 +66,7 @@ export async function fetchBioHoldings(request,date,{onFailure=(product,error)=>
   let snapshot;
   if(product.provider==='TIGER'){
    const page=await request('https://investments.miraeasset.com/tigeretf/ko/product/search/detail/pdf.ajax?ksdFund=KR7364970004','text');
-   const published=page.match(/prfPrd=Week01&fixDate=(\d{8})/)?.[1];
+   const published=page.match(/data-prf-prd="Week01"\s+data-fix-date="(\d{8})"/)?.[1]??page.match(/prfPrd=Week01&fixDate=(\d{8})/)?.[1];
    if(!published)throw Error('TIGER published date missing');
    const resolved=sourceDate(published);
    if(resolved>date)throw Error('TIGER source date is in the future');

@@ -38,14 +38,26 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
+      - name: Check today's PC collection
+        if: github.event_name == 'schedule'
+        id: pc
+        run: |
+          if git fetch --no-tags --depth=1 origin refs/heads/pc-data &&
+             git show FETCH_HEAD:pc.json > "$RUNNER_TEMP/pc.json" &&
+             node --input-type=module -e "import {importPC} from './pc-data.mjs'; import {readFileSync} from 'node:fs'; importPC(JSON.parse(readFileSync(process.argv[1],'utf8')))" "$RUNNER_TEMP/pc.json"; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "PC_DATA_FILE=$RUNNER_TEMP/pc.json" >> "$GITHUB_ENV"
+          else
+            echo "No complete PC collection for today. Collecting on GitHub."
+          fi
       - name: Refresh official public holdings
-        if: github.event_name == 'schedule' || inputs.refresh
+        if: steps.pc.outputs.ready != 'true' && (github.event_name == 'schedule' || inputs.refresh)
         run: node --use-system-ca refresh.mjs || echo '::warning::Official collection failed; publishing other available data with source dates.'
       - name: Backfill KoAct holdings history
         if: inputs.backfill_koact
         run: node --use-system-ca backfill-koact.mjs
       - name: Collect each comparison independently
-        if: github.event_name != 'workflow_dispatch' || !inputs.use_verified_comparisons
+        if: steps.pc.outputs.ready != 'true' && (github.event_name != 'workflow_dispatch' || !inputs.use_verified_comparisons)
         run: node collect-comparisons.mjs
       - name: Validate all comparison snapshots before publication
         run: node verify-comparisons.mjs

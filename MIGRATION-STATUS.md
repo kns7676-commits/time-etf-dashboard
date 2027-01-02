@@ -56,3 +56,5 @@
 최종 실행 https://github.com/kns7676-commits/time-etf-dashboard/actions/runs/50060122550 성공(refresh=true, 정상 예약과 동일한 수집 경로). 테스트 150개, 부분 수집, 빌드, GitHub Pages 배포 및 Send published dashboard link 단계 성공. Telegram API 성공 확인이며 사용자 단말 수신 여부는 별도. 메시지에 복구 기간·262건·누락 현황 및 복구 내역 링크 포함. 공개 recovery-summary.json에서 recovered=262, missing=0 확인; data-status.json은 16개 수집 안내. recovery/, all-holdings/bio/, bio-share/ HTTP 200, 실제 누락 안내와 기준일 및 보호 로더 확인. 별도 Netlify는 HTTP 401로 이전 페이지 유지(선택적 공유 서비스); GitHub Pages 및 Telegram에는 영향 없음. Netlify 인증 갱신이 별도로 필요하므로 전체 외부 서비스가 복구됐다고 주장하지 않음. 재사용 절차와 부분 게시 정책은 AGENTS.md 최종 항목에 기록.
 
 2026-12-17 후속 지시 반영: 향후 오류 항목은 이전 자료로 대체해 표시하지 않고 해당 항목만 이번 업데이트에서 제외한다. 비교 수집 실패·당일 확인 누락은 비교표 대신 안내, 공식 운용사 상품 실패는 해당 ETF만 화면에서 제외, 해외 ETF 실패도 해당 ETF만 제외. 원본 이력은 보존하고 나머지 자료 게시·발송은 유지. 테스트 151개 통과. 향후 실행 정책 변경이며 추가 Telegram 메시지는 보내지 않음.
+
+2027-01-02 수동 발송 https://github.com/kns7676-commits/time-etf-dashboard/actions/runs/53259221703 성공. 로컬 공식 자료 15개 및 비교 4개를 52720d2로 반영. 15:20:03 KST Telegram API 전송 성공. AI 및 비교 4개 HTTP 200, TOP10 40/50/40/20칸 확인. 수익률은 이 실행에서 403으로 누락. 이후 PC 수집 예약 시험은 별도 pc-data 브랜치에 수익률 4개도 저장, 추가 발송 없음.

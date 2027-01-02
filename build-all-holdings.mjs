@@ -74,7 +74,8 @@ for(const universe of COMPARISON_THEMES){
 }
 if(extra.size){const from=history.map(d=>d.sentDate).sort()[0];Object.assign(prices,await fetchProductPrices([{sentDate:from,products:{comparison:{date:from,rows:[...extra.values()].map(code=>({code}))}}}],['comparison']));}
 // FunETF cumulative return series, shown under the comparison table. A failure only omits the section.
-const RETURN_THEMES=COMPARISON_THEMES,returns={};
+const returns=process.env.PC_DATA_FILE?JSON.parse(await readFile(process.env.PC_DATA_FILE,'utf8')).returns||{}:{};
+const RETURN_THEMES=COMPARISON_THEMES.filter(u=>!returns[u]);
 // Per-ETF 10-year weekly + 1-year daily series for the 1/3/5/10-year and date-range selector; the older 12-month
 // combined series is the fallback.
 for(const universe of RETURN_THEMES){try{returns[universe]=await fetchLongReturns(request,universe);}catch(e){console.warn('::warning::Long return series failed for '+universe+': '+e.message);try{returns[universe]=await fetchReturns(request,universe);}catch(e2){notices.push(comparisonConfig(universe).label+' 수익률 자료 미수집');console.warn('::warning::Return chart skipped for '+universe+': '+e2.message);}}}
